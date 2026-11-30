@@ -134,6 +134,8 @@ class MapManager {
     }
 }
 
+const mapManager = new MapManager();
+
 function updateLocation() {
     LocationHelper.findLocation((helper) => {
         document.getElementById('latitude').value = helper.latitude;
@@ -141,6 +143,14 @@ function updateLocation() {
 
         document.getElementById('longitude').value = helper.longitude;
         document.getElementById('discovery-longitude').value = helper.longitude;
+
+        mapManager.initMap(helper.latitude, helper.longitude);
+        mapManager.updateMarkers(helper.latitude, helper.longitude);
+
+        const img = document.getElementById('mapView');
+        const span = img.nextElementSibling;
+        img.remove();
+        span.remove();
     });
 }
 
